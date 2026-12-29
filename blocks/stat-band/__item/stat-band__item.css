@@ -1,0 +1,10 @@
+.stat-band__item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(20px, 3vw, 30px) 16px;
+  text-align: center;
+  color: var(--color-surface-light);
+}

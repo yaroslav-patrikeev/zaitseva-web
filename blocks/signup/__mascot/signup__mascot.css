@@ -1,0 +1,11 @@
+.signup__mascot {
+  width: 210px;
+  height: auto;
+  margin-top: 8px;
+}
+
+@media (max-width: 880px) {
+  .signup__mascot {
+    width: 150px;
+  }
+}

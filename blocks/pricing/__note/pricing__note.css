@@ -1,0 +1,7 @@
+.pricing__note {
+  max-width: 76ch;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-muted-on-light);
+}

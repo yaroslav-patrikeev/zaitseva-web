@@ -1,0 +1,7 @@
+.results__note {
+  max-width: 74ch;
+  margin: 0 0 24px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-muted-on-light);
+}

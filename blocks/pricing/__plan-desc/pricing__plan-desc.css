@@ -1,0 +1,7 @@
+.pricing__plan-desc {
+  margin: 0 0 24px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.95);
+  flex-grow: 1;
+}

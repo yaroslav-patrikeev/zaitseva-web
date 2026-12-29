@@ -1,0 +1,7 @@
+.team__subtitle {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--color-surface-light);
+}

@@ -1,0 +1,14 @@
+.modal__quote {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-graphite);
+  background-color: var(--color-chalk);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+}
+
+.modal__quote:empty {
+  display: none;
+}

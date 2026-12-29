@@ -1,0 +1,5 @@
+.progress-chart__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

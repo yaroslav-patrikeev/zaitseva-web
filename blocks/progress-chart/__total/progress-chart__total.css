@@ -1,0 +1,8 @@
+.progress-chart__total {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-crimson);
+}

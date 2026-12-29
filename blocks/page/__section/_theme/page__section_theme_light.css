@@ -1,0 +1,4 @@
+.page__section_theme_light {
+  color: var(--color-graphite);
+  background-color: var(--color-surface-light);
+}

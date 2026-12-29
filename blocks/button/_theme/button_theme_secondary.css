@@ -1,0 +1,10 @@
+.button_theme_secondary {
+  color: var(--color-graphite);
+  background-color: var(--color-surface-light);
+  border-color: var(--color-graphite);
+}
+
+.button_theme_secondary:hover {
+  color: var(--color-surface-light);
+  background-color: var(--color-graphite);
+}

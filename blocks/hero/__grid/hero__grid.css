@@ -1,0 +1,21 @@
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  grid-template-areas:
+    "content media"
+    "actions media";
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "media"
+      "actions";
+    row-gap: 24px;
+  }
+}

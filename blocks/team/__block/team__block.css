@@ -1,0 +1,5 @@
+.team__block + .team__block {
+  margin-top: clamp(44px, 6vw, 68px);
+  padding-top: clamp(32px, 4.5vw, 52px);
+  border-top: 1px solid var(--color-border-dark);
+}

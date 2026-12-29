@@ -1,0 +1,6 @@
+.modal__notes {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-graphite);
+}

@@ -1,0 +1,7 @@
+.signup__checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-crimson);
+}

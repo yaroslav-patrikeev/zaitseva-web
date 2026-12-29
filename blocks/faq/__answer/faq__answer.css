@@ -1,0 +1,7 @@
+.faq__answer {
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--color-muted-on-light);
+}

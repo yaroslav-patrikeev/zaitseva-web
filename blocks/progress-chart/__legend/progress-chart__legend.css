@@ -1,0 +1,5 @@
+.progress-chart__legend {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-muted-on-light);
+}

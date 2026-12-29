@@ -1,0 +1,7 @@
+.about__principle-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--color-crimson);
+}

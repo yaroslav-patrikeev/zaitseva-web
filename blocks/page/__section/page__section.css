@@ -1,0 +1,3 @@
+.page__section {
+  padding: clamp(56px, 7vw, 104px) 0;
+}

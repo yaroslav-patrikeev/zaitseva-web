@@ -1,0 +1,18 @@
+.modal__close {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-graphite);
+  background-color: var(--color-chalk);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  color: var(--color-surface-light);
+  background-color: var(--color-crimson);
+  border-color: var(--color-crimson);
+}

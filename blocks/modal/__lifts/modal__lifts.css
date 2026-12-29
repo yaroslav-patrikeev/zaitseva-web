@@ -1,0 +1,10 @@
+.modal__lifts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  list-style: none;
+  background-color: var(--color-chalk);
+  border-radius: var(--radius-sm);
+}

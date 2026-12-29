@@ -1,0 +1,6 @@
+.school__text {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-chalk);
+  text-wrap: pretty;
+}

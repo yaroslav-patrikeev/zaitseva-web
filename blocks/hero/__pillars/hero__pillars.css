@@ -1,0 +1,17 @@
+.hero__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(32px, 5vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--color-chalk);
+  color: var(--color-graphite);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .hero__pillars {
+    grid-template-columns: 1fr;
+  }
+}

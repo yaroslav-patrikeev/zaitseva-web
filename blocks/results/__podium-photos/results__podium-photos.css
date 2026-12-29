@@ -1,0 +1,13 @@
+.results__podium-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 760px) {
+  .results__podium-photos {
+    grid-template-columns: 1fr;
+  }
+}

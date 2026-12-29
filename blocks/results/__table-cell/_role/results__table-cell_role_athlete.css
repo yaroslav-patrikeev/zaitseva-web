@@ -1,0 +1,5 @@
+.results__table-cell_role_athlete {
+  min-width: 190px;
+  font-weight: 700;
+  color: var(--color-graphite);
+}

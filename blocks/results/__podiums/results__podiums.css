@@ -1,0 +1,14 @@
+.results__podiums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 760px) {
+  .results__podiums {
+    grid-template-columns: 1fr;
+  }
+}

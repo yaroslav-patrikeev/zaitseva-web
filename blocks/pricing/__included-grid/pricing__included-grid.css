@@ -1,0 +1,17 @@
+.pricing__included-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  background-color: var(--color-chalk);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .pricing__included-grid {
+    grid-template-columns: 1fr;
+  }
+}

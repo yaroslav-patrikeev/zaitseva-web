@@ -1,0 +1,7 @@
+.header__burger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-chalk);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
