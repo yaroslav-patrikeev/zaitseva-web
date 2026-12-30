@@ -1,9 +1,0 @@
-.photo-frame__desc {
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: var(--color-muted-on-light);
-}
-
-.page__section_theme_dark .photo-frame__desc {
-  color: var(--color-muted-on-dark);
-}

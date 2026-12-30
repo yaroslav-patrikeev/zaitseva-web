@@ -1,8 +1,0 @@
-.progress-chart__track {
-  display: flex;
-  width: 100%;
-  height: 36px;
-  background-color: var(--color-chalk);
-  border-radius: 3px;
-  overflow: hidden;
-}

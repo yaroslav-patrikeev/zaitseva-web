@@ -1,9 +1,0 @@
-.faq__item {
-  background-color: var(--color-chalk);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-sm);
-}
-
-.faq__item[open] {
-  border-color: var(--color-crimson);
-}

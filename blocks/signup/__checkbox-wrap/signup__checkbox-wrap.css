@@ -1,9 +1,0 @@
-.signup__checkbox-wrap {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: var(--color-muted-on-dark);
-  cursor: pointer;
-}

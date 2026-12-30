@@ -1,7 +1,0 @@
-.results__table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  background-color: var(--color-surface-light);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-sm);
-}

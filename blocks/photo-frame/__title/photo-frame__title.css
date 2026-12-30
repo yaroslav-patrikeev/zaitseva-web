@@ -1,9 +1,0 @@
-.photo-frame__title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--color-crimson);
-}
-
-.page__section_theme_dark .photo-frame__title {
-  color: var(--color-surface-light);
-}

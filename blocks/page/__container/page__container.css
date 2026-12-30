@@ -1,4 +1,0 @@
-.page__container {
-  width: min(1220px, 100% - clamp(32px, 6vw, 80px));
-  margin: 0 auto;
-}
