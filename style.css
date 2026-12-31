@@ -346,12 +346,9 @@
 
 /* Privacy information and optional local settings */
 .legal-links{flex-basis:100%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 24px;font-size:.81rem;padding-top:12px;border-top:1px solid #ffffff26;color:#dedbd8}
-.legal-links a,.legal-settings,.legal-document p a,.privacy-check a,.cookie-copy a{text-decoration:underline;text-underline-offset:3px}
+.legal-links a,.legal-settings,.legal-document p a,.cookie-copy a{text-decoration:underline;text-underline-offset:3px}
 .legal-settings{font:inherit;color:inherit;background:none;padding:0;border:none}
 .legal-settings:hover,.legal-links a:hover{color:#ff8390}
-.signup label.privacy-check{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.45}
-.signup .privacy-check input{flex:0 0 18px;width:18px;height:18px;min-width:18px;margin:2px 0 0;accent-color:#d83b48;padding:0}
-.signup .privacy-check a{color:#f7d1d4}
 #prepare-draft:disabled{opacity:.55}
 .cookie-panel[hidden]{display:none}
 .cookie-panel{position:fixed;z-index:90;bottom:16px;left:50%;transform:translateX(-50%);width:min(980px,calc(100% - 32px));padding:16px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;color:#f5f2ee;background:#202124ed;border:1px solid #66666a;border-radius:12px;box-shadow:0 4px 30px #0005;backdrop-filter:blur(8px)}
