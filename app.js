@@ -54,12 +54,40 @@ for(const v of $$('video')){v.addEventListener('play',()=>$$('video').filter(x=>
 
 const menu=$('.menu-toggle'),nav=$('.sitehead nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Закрыть':'Меню'});$$('a',nav).forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Меню'}));
 $$('.plan').forEach(button=>button.addEventListener('click',()=>{$('#format').value=button.dataset.plan;$('#signup').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('#format').focus({preventScroll:true})}));
-$('#signup-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);$('#draft-text').value=`Здравствуйте! Хочу записаться на тренировку.\nИмя: ${f.get('name')}\nКонтакт: ${f.get('contact')}\nЦель: ${f.get('goal')}\nФормат: ${f.get('format')}${f.get('comment')?'\nКомментарий: '+f.get('comment'):''}`;$('#draft').hidden=false;$('#copy-status').textContent='';$('#draft-text').focus()});$('#copy-draft')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#draft-text').value);$('#copy-status').textContent='Текст скопирован.'}catch(e){$('#draft-text').select();$('#copy-status').textContent='Выделили текст. Скопируй его вручную.'}});render();
+const signupForm=$('#signup-form'),prepareDraft=$('#prepare-draft');
+if(signupForm&&prepareDraft){
+ signupForm.addEventListener('submit',e=>e.preventDefault());
+ prepareDraft.disabled=false;
+ prepareDraft.addEventListener('click',()=>{if(!signupForm.reportValidity())return;$('#draft-text').value=`Здравствуйте! Хочу записаться на тренировку.\nЦель: ${$('#goal').value}\nФормат: ${$('#format').value}`;$('#draft').hidden=false;$('#copy-status').textContent='';$('#draft-text').focus()});
+ signupForm.addEventListener('change',()=>{$('#draft').hidden=true});
+}
+$('#copy-draft')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#draft-text').value);$('#copy-status').textContent='Текст скопирован.'}catch(e){$('#draft-text').select();$('#copy-status').textContent='Выделили текст. Скопируй его вручную.'}});render();
 
-// Праздничное оформление: включено по умолчанию, настройка только на устройстве посетителя.
+// Сезон в Зеленограде, независимо от часового пояса посетителя.
+// Декабрь — наступающий год; январь — текущий; февраль–ноябрь — спортивный декор.
+function seasonalTheme(date=new Date()){
+ const parts=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',year:'numeric',month:'numeric'}).formatToParts(date);
+ const year=Number(parts.find(p=>p.type==='year').value);
+ const month=Number(parts.find(p=>p.type==='month').value);
+ return month===12?{mode:'winter',greeting:`С наступающим ${year+1} годом!`}:month===1?{mode:'winter',greeting:`С ${year} годом!`}:{mode:'sport',greeting:'К новым личным рекордам!'};
+}
 const holidayToggle=document.getElementById('holiday-toggle');
-let holidayEnabled=true;
-try{holidayEnabled=localStorage.getItem('zaitsev-holiday-2027')!=='off'}catch(e){}
-function setHoliday(enabled){holidayEnabled=enabled;document.body.classList.toggle('holiday-off',!enabled);if(holidayToggle)holidayToggle.setAttribute('aria-pressed',String(enabled));try{localStorage.setItem('zaitsev-holiday-2027',enabled?'on':'off')}catch(e){}}
-setHoliday(holidayEnabled);
-if(holidayToggle)holidayToggle.addEventListener('click',()=>setHoliday(!holidayEnabled));
+let holidayEnabled=window.zaitsevPrivacy?.readHoliday()!=='off';
+function setHoliday(enabled,save=false){
+ holidayEnabled=enabled;document.body.classList.toggle('holiday-off',!enabled);holidayToggle?.setAttribute('aria-pressed',String(enabled));
+ if(save)window.zaitsevPrivacy?.saveHoliday(enabled?'on':'off');
+}
+let lastSeason='';
+function refreshSeason(){
+ const season=seasonalTheme();const key=season.mode+season.greeting;
+ if(key===lastSeason)return;
+ lastSeason=key;document.body.classList.toggle('season-sport',season.mode==='sport');
+ const greeting=document.querySelector('.holiday-greeting');if(greeting)greeting.textContent=season.greeting;
+ const symbols=season.mode==='sport'?['🥕','🏅','🥕']:['✦','❄','✦'];
+ document.querySelectorAll('.holiday-divider,.mascot-holiday').forEach(el=>el.querySelectorAll('span').forEach((span,i)=>span.textContent=symbols[i]||''));
+}
+refreshSeason();setHoliday(holidayEnabled);
+holidayToggle?.addEventListener('click',()=>setHoliday(!holidayEnabled,true));
+window.addEventListener('zaitsev-storage-change',()=>window.zaitsevPrivacy?.saveHoliday(holidayEnabled?'on':'off'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSeason()});
+setInterval(refreshSeason,30000);
